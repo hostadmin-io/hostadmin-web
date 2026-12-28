@@ -1,0 +1,95 @@
+/* Additions to Bulma for this site. Bulma switches to dark colours by itself
+   when the visitor's system asks for them. */
+
+:root {
+  --bulma-family-primary: "Lato", "Inter", "Segoe UI", "Roboto", "Ubuntu", "Helvetica Neue", "Arial", sans-serif;
+  --bulma-body-family: var(--bulma-family-primary);
+  --bulma-link-h: 204deg;
+  --bulma-link-s: 55%;
+  --bulma-link-l: 40%;
+  --bulma-info-h: 204deg;
+  --bulma-info-s: 55%;
+  --bulma-link-on-scheme-l: 35%;
+  --bulma-code: var(--bulma-text-strong);
+  --accent: #3b80ae;
+  --on-accent: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --bulma-link-on-scheme-l: 70%; }
+  /* Bulma's light notices and labels keep a light background in dark mode. */
+  .notification.is-info.is-light { background-color: hsl(204deg 35% 20%); color: hsl(204deg 60% 88%); }
+  .tag.is-light { background-color: hsl(220deg 10% 24%); color: hsl(220deg 15% 85%); }
+  .tag.is-light.is-success { background-color: hsl(153deg 40% 18%); color: hsl(153deg 50% 75%); }
+  .tag.is-light.is-info { background-color: hsl(204deg 40% 20%); color: hsl(204deg 60% 80%); }
+  .tag.is-light.is-warning { background-color: hsl(42deg 50% 18%); color: hsl(42deg 90% 72%); }
+}
+
+/* Top bar */
+.main-menu { border-bottom: 1px solid var(--bulma-border-weak); }
+.site-name { gap: 0.6rem; font-size: 1.25rem; font-weight: 700; color: var(--bulma-text-strong); }
+.site-name .logo-mark { width: 32px; height: 32px; max-height: none; }
+.navbar-item.is-current { color: var(--bulma-link-text); font-weight: 700; }
+
+/* Page titles and sections */
+.page-title:not(:last-child) { margin-bottom: 0.75rem; }
+.page-title + .subtitle.intro { margin-top: 0; margin-bottom: 2rem; color: var(--bulma-text-weak); }
+.section-title { margin-top: 3rem; }
+.block p + p { margin-top: 0.75rem; }
+.card { margin-bottom: 1.5rem; }
+.category-icon { color: var(--bulma-link-text); }
+.buttons { margin-top: 1.5rem; }
+
+/* Home page */
+.step { height: 100%; }
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.step .title { margin-bottom: 0.5rem; }
+.principle .title { margin-bottom: 0.4rem; }
+.content pre.example { white-space: pre; overflow-x: auto; font-size: 0.85em; }
+.t-prompt, .t-dim { color: var(--bulma-text-weak); }
+.t-key { color: var(--bulma-link-text); }
+.t-str { color: var(--bulma-success-text, var(--bulma-success)); }
+.t-add { color: var(--bulma-success-text, var(--bulma-success)); }
+
+/* Documentation */
+.docs-menu { position: sticky; top: 1.5rem; }
+.docs-menu .menu-list a.is-active { background-color: var(--bulma-link); color: var(--bulma-link-invert); }
+.doc-body { min-width: 0; }
+.content pre { white-space: pre; overflow-x: auto; }
+.content td code { white-space: normal; }
+/* Linked code looks like a link. */
+.content a code { color: inherit; }
+.content h2, .content h3 { scroll-margin-top: 1rem; }
+
+/* Status and roadmap */
+.tags-legend p { margin-bottom: 0.4rem; }
+.status-table th small,
+.status-table td small { display: block; margin-top: 0.3rem; font-weight: 400; color: var(--bulma-text-weak); }
+.status-table th small code { font-size: 0.85em; }
+.roadmap-stage.is-current { border-left: 4px solid var(--accent); }
+
+/* FAQ */
+.faq-item { margin-bottom: 0.75rem; scroll-margin-top: 1rem; }
+.faq-item > summary { list-style: none; cursor: pointer; }
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item .card-header-title { margin: 0; font-size: 1rem; }
+.faq-item .reveal-arrow { transition: transform 0.2s ease; }
+.faq-item[open] .reveal-arrow { transform: rotate(180deg); }
+
+/* Search results */
+#search-results { margin-left: 0; list-style: none; }
+#search-results li { margin-bottom: 1.25rem; }
+
+/* Footer */
+.footer { margin-top: 3rem; background: var(--bulma-scheme-main); border-top: 1px solid var(--accent); }
+.footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; }

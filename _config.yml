@@ -1,0 +1,17 @@
+title: Host Admin
+tagline: One open protocol for managing Linux hosts
+description: One open protocol for managing Linux hosts, built to fit in with systemd.
+url: https://hostadmin.io
+baseurl: ""
+lang: en-AU
+
+# The theme's layouts and assets.
+theme_path: /themes/bulma
+layouts_dir: themes/bulma/_layouts
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
